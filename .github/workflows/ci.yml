@@ -50,6 +50,10 @@ jobs:
           context: .
           file: Dockerfile
           target: runtime
+          platforms: linux/amd64
+          provenance: false
+          sbom: false
+          outputs: type=registry,oci-mediatypes=false
           push: true
           tags: |
             crpi-nmnct36h3hc9rmcr.cn-shanghai.personal.cr.aliyuncs.com/rabithua/rerote:main
