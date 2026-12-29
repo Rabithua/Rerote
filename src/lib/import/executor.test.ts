@@ -22,7 +22,6 @@ function note(index: number, attachments = 0): RoteNote {
   return {
     id: String(index),
     title: '',
-    type: 'Rote',
     tags: [],
     content: `Note ${index}`,
     state: 'public',
@@ -292,5 +291,16 @@ describe('formal import executor', () => {
     vi.mocked(run.api.cleanup).mockResolvedValue(undefined)
     await executeImport(run.options)
     expect(run.api.commit).toHaveBeenCalledTimes(1)
+  })
+  test('honors a server-advertised batchSize smaller than 50', async () => {
+    const run = harness(Array.from({ length: 5 }, (_, index) => note(index)))
+    run.api.info.capabilities.batchSize = 2
+    await executeImport(run.options)
+    expect(run.events.slice(0, 3)).toEqual(['plan:2', 'plan:2', 'plan:1'])
+    expect(run.events.filter((event) => event.startsWith('commit'))).toEqual([
+      'commit:2',
+      'commit:2',
+      'commit:1',
+    ])
   })
 })

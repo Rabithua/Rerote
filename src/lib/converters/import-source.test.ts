@@ -16,7 +16,6 @@ function createNote(accountId: string, externalId: string): RoteNote {
   return {
     id: crypto.randomUUID(),
     title: '',
-    type: 'Rote',
     tags: [],
     content: 'content',
     state: 'private',

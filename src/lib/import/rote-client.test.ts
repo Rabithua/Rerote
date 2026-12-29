@@ -128,16 +128,14 @@ describe('instance connection contract', () => {
   test('distinguishes a restricted OpenKey from an old instance', async () => {
     vi.stubGlobal(
       'fetch',
-      vi
-        .fn()
-        .mockResolvedValue(
-          new Response(
-            JSON.stringify({
-              code: 0,
-              data: { ...info, permissions: ['GETROTE'] },
-            }),
-          ),
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            code: 0,
+            data: { ...info, permissions: ['GETROTE'] },
+          }),
         ),
+      ),
     )
     await expect(
       RoteClient.connect(
@@ -146,5 +144,27 @@ describe('instance connection contract', () => {
         new AbortController().signal,
       ),
     ).rejects.toThrow('openkey_permission_required:SENDROTE')
+  })
+  test('accepts any positive integer batchSize advertised by the instance', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            code: 0,
+            data: {
+              ...info,
+              capabilities: { ...info.capabilities, batchSize: 20 },
+            },
+          }),
+        ),
+      ),
+    )
+    const client = await RoteClient.connect(
+      'https://example.test',
+      'fixture-secret',
+      new AbortController().signal,
+    )
+    expect(client.info.capabilities.batchSize).toBe(20)
   })
 })

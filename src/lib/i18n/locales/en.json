@@ -159,6 +159,10 @@
       "cleanup_pending": "Resource cleanup is pending. Retry; bound attachments are protected.",
       "cancelled_retry_to_confirm": "Cancelled. Retry checks the source to confirm the commit outcome.",
       "commit_result_unknown": "Commit outcome is unknown. Retry checks the source to avoid duplicate imports.",
+      "openkey_invalid_credential": "The OpenKey is invalid or has been revoked.",
+      "resource_storage_quota_exceeded": "Account storage quota has been exceeded on the target instance.",
+      "resource_upload_reservation_expired": "The upload reservation expired before confirmation. Retry to upload again.",
+      "resource_upload_manifest_mismatch": "The uploaded attachment did not match the presigned upload reservation.",
       "dinox_invalid_date": "Creation time is missing or invalid."
     }
   },

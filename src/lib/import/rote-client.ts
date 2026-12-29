@@ -57,7 +57,7 @@ export class RoteClient implements ImportApi {
       !caps.cleanupUnbound ||
       !caps.browserDirectUpload ||
       !Number.isInteger(caps.batchSize) ||
-      caps.batchSize < 50 ||
+      caps.batchSize < 1 ||
       !Number.isInteger(caps.maxAttachments) ||
       caps.maxAttachments < 1 ||
       ![caps.maxImageBytes, caps.maxVideoBytes].every(

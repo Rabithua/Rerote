@@ -71,12 +71,13 @@ export async function executeImport(options: ExecuteImportOptions) {
       visibilityStrategy: options.preserveVisibility ? 'preserve' : 'private',
     },
   })
+  const batchSize = Math.max(1, Math.floor(api.info.capabilities.batchSize))
   const candidates: Array<RoteNote> = []
   try {
     // Plan all selected identities before downloading a single remote attachment.
-    for (let offset = 0; offset < notes.length; offset += 50) {
+    for (let offset = 0; offset < notes.length; offset += batchSize) {
       signal.throwIfAborted()
-      const batch = notes.slice(offset, offset + 50)
+      const batch = notes.slice(offset, offset + batchSize)
       options.onProgress({ completed, total: notes.length, stage: 'plan' })
       try {
         const plan = await api.plan(payload(batch, true), signal)
@@ -108,10 +109,10 @@ export async function executeImport(options: ExecuteImportOptions) {
         )
       }
     }
-    for (let offset = 0; offset < candidates.length; offset += 50) {
+    for (let offset = 0; offset < candidates.length; offset += batchSize) {
       signal.throwIfAborted()
       const ready: Array<RoteNote> = []
-      for (const note of candidates.slice(offset, offset + 50)) {
+      for (const note of candidates.slice(offset, offset + batchSize)) {
         signal.throwIfAborted()
         const tracked = resources.get(note.id) ?? { ids: [], reservations: [] }
         resources.set(note.id, tracked)

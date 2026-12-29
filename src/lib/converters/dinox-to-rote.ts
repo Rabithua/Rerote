@@ -135,7 +135,6 @@ export function convertDinoxToRote(
       notes.push({
         id: uuidv4(),
         title: '',
-        type: 'Rote',
         tags: explicitTags.length ? explicitTags : normalizeTags([], tagText),
         content: normalizeContent(body, options),
         state: 'private',

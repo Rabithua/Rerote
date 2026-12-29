@@ -159,6 +159,10 @@
       "cleanup_pending": "资源清理未完成，请重试；已绑定附件受保护。",
       "cancelled_retry_to_confirm": "已取消，重试会先检查来源确认提交结果。",
       "commit_result_unknown": "提交结果未知，请重试；来源检查可避免重复导入。",
+      "openkey_invalid_credential": "OpenKey 无效或已被吊销。",
+      "resource_storage_quota_exceeded": "目标实例的账号存储配额已满。",
+      "resource_upload_reservation_expired": "附件上传预留已过期，请重试上传。",
+      "resource_upload_manifest_mismatch": "已上传的附件与预签上传清单不匹配。",
       "dinox_invalid_date": "创建时间缺失或无效。"
     }
   },
